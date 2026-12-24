@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ru" data-theme="light" data-snapshot-kind="synthetic">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>КРАСНАЯ МАШИНА | Спортивная аналитика</title>
+<style>
+:root{color-scheme:light;--blue:#012B88;--red:#EB3333;--bg:#edf2fa;--panel:#fff;--ink:#13244a;--muted:#4b617e;--line:#d3ddeb;--soft:#f4f7fc;--accent:#2563eb;--nav:#08286c}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0b1528;--panel:#162645;--ink:#edf4ff;--muted:#bacbe7;--line:#344a6e;--soft:#1e3052;--accent:#a9c8ff;--nav:#091b40}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Arial,sans-serif}
+button,select,input{font:inherit}button{cursor:pointer}a{color:var(--accent)}:focus-visible{outline:3px solid #ee9b40;outline-offset:3px}
+.layout{display:grid;grid-template-columns:235px minmax(0,1fr);min-height:100vh}
+aside{background:var(--nav);color:white;padding:28px 17px;position:sticky;top:0;align-self:start;min-height:100vh}
+.brand{font-weight:900;letter-spacing:-.03em;font-size:23px;line-height:1.04;padding:2px 8px 26px}
+.brand small{display:block;color:#cadbfc;letter-spacing:0;font-size:12px;margin-top:8px;font-weight:400}
+nav{display:grid;gap:5px}nav button{padding:10px 12px;color:#e3edff;border:0;border-radius:7px;text-align:left;background:transparent}
+nav button:hover{background:#ffffff20}nav button[aria-selected=true]{background:var(--red);color:white;font-weight:700}
+main{min-width:0;width:100%;max-width:1760px;margin:auto;padding:28px clamp(16px,3vw,42px);align-self:start}
+.hero{background:linear-gradient(112deg,#061c53,#012b88 58%,#1457b0);overflow:hidden;border-radius:16px;position:relative;color:white;
+display:flex;align-items:center;justify-content:space-between;gap:20px;padding:27px clamp(16px,3vw,33px);border-bottom:5px solid var(--red)}
+.hero h1{font-size:clamp(28px,4vw,47px);letter-spacing:-.045em;line-height:1.03;margin:0 0 9px}.hero p{margin:0;color:#e3edff}.marks{display:flex;gap:10px;flex-shrink:0}.marks img{width:clamp(45px,7vw,86px);height:clamp(45px,7vw,86px);object-fit:contain;background:#fff;border-radius:12px;padding:5px}
+.tools,.filters{display:flex;gap:9px;align-items:end;flex-wrap:wrap;margin:15px 0}.tools{margin:12px 0}.tools span{color:var(--muted);font-size:12px;overflow-wrap:anywhere;flex:1}
+.filters label{display:grid;gap:4px;color:var(--muted);font-size:12px;flex:1;min-width:138px}.filters input,.filters select,.tools button,.action{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:9px 11px;min-width:0}
+.tools button,.action{font-weight:700}.panel{padding:17px min(2.4vw,25px);background:var(--panel);border:1px solid var(--line);border-radius:12px;margin:12px 0}
+h2{font-size:24px;letter-spacing:-.025em;margin:4px 0 12px}h3{margin:6px 0 10px;font-size:17px}.note{font-size:13px;color:var(--muted);overflow-wrap:anywhere}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(112px,1fr));gap:9px;margin:12px 0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:12px 13px}.card span{font-size:12px;color:var(--muted)}.card strong{display:block;color:var(--accent);font-size:29px;letter-spacing:-.04em}
+.scroll{max-width:100%;overflow:auto;max-height:70vh}table{border-collapse:collapse;width:100%;text-align:left;font-size:13px}
+td,th{padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}th{position:sticky;top:0;background:var(--soft);white-space:nowrap}tbody tr:nth-child(even){background:var(--soft)}td a{white-space:nowrap}
+.cup{color:white;border-radius:5px;padding:3px 8px;font-size:12px;font-weight:700;white-space:nowrap}
+.chart{display:grid;gap:5px}.chart-row{display:grid;grid-template-columns:108px minmax(0,1fr) 32px;gap:8px;align-items:center}.chart-row button{display:flex;width:100%;height:20px;align-items:stretch;border:0;padding:0;background:var(--soft);border-radius:5px;overflow:hidden}.chart-row button span{display:block;height:100%}.legend{display:flex;flex-wrap:wrap;gap:13px;margin:9px 0;font-size:13px;color:var(--muted)}.legend span::before{content:"";display:inline-block;width:10px;height:10px;background:var(--key);border-radius:2px;margin-right:5px}.chart-note{min-height:22px;font-size:13px;color:var(--muted)}
+[hidden]{display:none!important}.print-only{display:none}
+@media(max-width:850px){.layout{grid-template-columns:minmax(0,1fr)}aside{position:static;min-height:auto;padding:14px}.brand{font-size:17px;padding:2px 3px 8px}.brand small{display:none}nav{grid-template-columns:repeat(3,minmax(0,1fr))}nav button{font-size:12px;padding:7px;text-align:center}main{padding-top:12px}.hero{padding:17px 14px}.panel{padding:12px}.chart-row{grid-template-columns:84px minmax(0,1fr) 25px}}
+@media(max-width:480px){.marks{gap:4px}.marks img{width:42px;height:42px}.hero h1{font-size:26px}.filters label{min-width:calc(50% - 9px)}}
+.layout{display:block}.layout>aside{min-height:0;position:sticky;z-index:5;top:0;padding:12px clamp(14px,3vw,42px);display:flex;align-items:center;gap:18px;border-bottom:3px solid var(--red)}
+.brand{flex:none;padding:0;font-size:17px}.brand br{display:none}.brand small{display:none}
+nav{display:flex;overflow-x:auto;gap:5px;min-width:0;scrollbar-width:thin}nav button{white-space:nowrap;flex:none;font-size:13px;font-weight:600}
+.hero{background:linear-gradient(112deg,#061943,#012b88 65%,#0b429e);border-radius:12px;padding-block:36px}
+.card{border-top:3px solid var(--blue);box-shadow:0 6px 16px #0e2e6310}.card:nth-child(3n+1){border-top-color:var(--red)}
+.coverage{padding:10px 14px;border-left:4px solid var(--red);background:var(--soft);font-weight:700}
+.panel h3{border-left:3px solid var(--red);padding-left:9px}.panel svg{width:min(100%,560px);display:block}
+.podium{font-weight:bold;background:#eb333321;color:var(--ink)}.scroll tbody tr:hover{background:#738db629}
+@media(max-width:850px){.layout>aside{display:block;padding:9px 14px}.brand{margin-bottom:5px}.hero{padding-block:22px}}
+@page{size:A4 landscape;margin:12mm}
+.chart-row button.clustered{height:34px;align-items:flex-end;justify-content:center;gap:5px}.chart-row button.clustered span{width:24%;min-width:3px}meter{width:100%;min-width:65px;accent-color:#012b88}meter::-webkit-meter-optimum-value{background:#012b88}meter.first-place::-webkit-meter-optimum-value{background:#eb3333}meter.junior{transform:scaleX(-1)}
+@media print{body{background:white;color:#101a28}.layout{display:block;min-height:0}aside,.tools,.filters,.hero,#view{display:none!important}main{padding:0}.print-only{display:grid!important;grid-template-columns:1fr 1fr;gap:2mm 6mm;background:white;color:#101a28}.print-only>h1,.print-only>p{grid-column:1/-1;margin:0}.print-only>.scroll{grid-row:5/span 2}.print-only .panel{grid-column:2;margin:0;padding:3mm;break-inside:avoid}.print-only td,.print-only th{padding:3px 6px;background:white;color:#101a28}.print-only .scroll{max-height:none;overflow:visible}}
+</style>
+<meta name="theme-color" content="#012b88">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icon-192.png">
+<link rel="apple-touch-icon" href="./icon-192.png">
+</head>
+<body>
+<div class="layout"><aside>
+  <div class="brand">КРАСНАЯ МАШИНА</div>
+  <nav role="tablist" aria-label="Разделы отчёта" id="nav"></nav>
+</aside><main>
+  <header class="hero"><div><h1>КРАСНАЯ МАШИНА | Спортивная аналитика</h1><p>Тестовая версия · синтетические данные</p><p id="period"></p></div><div class="marks"><img alt="" src="./icon-192.png"></div></header>
+  <div class="tools"><span id="stamp"></span><span id="load-status" role="status">Проверяем снимок…</span><button type="button" id="theme" aria-pressed="false">Тёмная тема</button></div>
+  <div class="filters">
+    <label>Команда<select id="team"></select></label><label>Возраст<select id="year"></select></label>
+    <label>Соревнование<select id="competition"></select></label><label>Источник<select id="source"></select></label><label>Дата с<input type="date" id="date-from"></label>
+<label>Дата по<input type="date" id="date-to"></label><p id="date-error" role="status" hidden></p><label>Поиск по матчам<input type="search" id="query" placeholder="Команда, ID, дата"></label>
+    <button class="action" id="reset" type="button">Сбросить</button>
+  </div>
+  <article id="view" role="tabpanel"></article><section id="paper" class="print-only"></section>
+</main></div>
+<script type="application/json" id="snapshot"></script>
+<script type="module" src="./bootstrap.mjs"></script>
+</body>
+</html>
