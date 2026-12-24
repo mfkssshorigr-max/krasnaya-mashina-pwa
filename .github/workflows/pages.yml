@@ -1,0 +1,73 @@
+# Install in the isolated Pages repository as .github/workflows/pages.yml.
+name: Publish synthetic PWA
+on:
+  push:
+    branches: [main]
+    paths: ['site/**', '.github/workflows/pages.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  preview:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          persist-credentials: false
+      - name: Validate the approved synthetic bundle
+        env:
+          APPROVED_SITE_SHA256: ${{ vars.KM_PWA_SYNTHETIC_SITE_SHA256 }}
+        run: |
+          python - <<'PY'
+          import hashlib
+          import json
+          import os
+          from pathlib import Path
+          import re
+
+          expected = ("bootstrap.mjs", "icon-192.png", "icon-512.png", "index.html",
+                      "manifest.webmanifest", "portal.js", "snapshot.json", "snapshot.mjs", "sw.js")
+          site = Path("site")
+          files = sorted(site.iterdir())
+          if tuple(path.name for path in files) != expected or any(
+              path.is_symlink() or not path.is_file() for path in files
+          ):
+              raise SystemExit("Unexpected files in the Pages directory")
+          manifest = hashlib.sha256()
+          for path in files:
+              digest = hashlib.sha256(path.read_bytes()).hexdigest()
+              manifest.update(f"{path.name} {digest}\n".encode("ascii"))
+          approved = os.environ["APPROVED_SITE_SHA256"]
+          if not re.fullmatch(r"[a-f0-9]{64}", approved) or manifest.hexdigest() != approved:
+              raise SystemExit("The Pages bundle does not match the reviewed synthetic artifact")
+          raw = (site / "snapshot.json").read_bytes()
+          parts = re.fullmatch(rb'\{"checksum":\{"algorithm":"sha256","value":"([a-f0-9]{64})"\},"data":\n([^\r\n]+)\n\}\n?', raw)
+          if not parts or hashlib.sha256(parts[2]).hexdigest().encode("ascii") != parts[1]:
+              raise SystemExit("Invalid snapshot checksum")
+          data = json.loads(parts[2])
+          if data["kind"] != "synthetic" or any(
+              not row["id"].startswith("TEST-") for row in data["matches"] + data["scheduled"]
+          ):
+              raise SystemExit("Preview requires a synthetic snapshot")
+          PY
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - uses: actions/deploy-pages@v4
+        id: deployment
